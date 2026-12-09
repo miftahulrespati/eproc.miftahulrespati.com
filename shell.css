@@ -1,0 +1,38 @@
+/* Meniru components/Navbar.tsx, components/Sidebar.tsx, lib/mui-theme.ts, app/globals.css */
+@import url("https://fonts.googleapis.com/icon?family=Material+Icons");
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;padding:64px 0 0;background:#fafafa;color:#323130;font:14px/1.43 "Segoe UI","Open Sans",system-ui,sans-serif}
+.mi{font-family:"Material Icons";font-size:20px;line-height:1;width:20px;overflow:hidden;white-space:nowrap;display:inline-block;flex:none;text-transform:none;letter-spacing:normal;font-style:normal;font-weight:400}
+
+.app-bar{position:fixed;top:0;left:0;right:0;height:64px;z-index:100;display:flex;align-items:center;gap:12px;padding:0 24px;background:#092750;color:#fff;box-shadow:0 .3px .9px rgba(0,0,0,.11),0 1.6px 3.6px rgba(0,0,0,.13)}
+.app-bar button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;display:flex;align-items:center;gap:6px;padding:8px;border-radius:99px}
+.app-bar button:hover{background:rgba(255,255,255,.12)}
+.app-logo{width:30px;height:30px;background:#fff;color:#092750;border-radius:4px;display:grid;place-items:center;font-weight:700}
+.app-brand b{display:block;font-size:18px;line-height:1.2;font-weight:600}.app-brand small{font-size:12px;opacity:.9}
+.app-sp{flex:1}
+.app-bar .app-pill{border:1px solid rgba(255,255,255,.35);border-radius:4px;padding:5px 10px;font-size:13px}
+.app-bell{position:relative;background:rgba(255,255,255,.12)!important}
+.app-bell i{position:absolute;top:2px;right:0;background:#d13438;border-radius:99px;font:600 11px/1 "Segoe UI",sans-serif;padding:3px 5px}
+.app-user{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.25}.app-user small{display:block;font-size:12px;opacity:.8}
+.app-av{width:32px;height:32px;border-radius:50%;background:#fff;color:#092750;display:grid;place-items:center}
+
+.app-shade{position:fixed;inset:64px 0 0;background:rgba(0,0,0,.5);z-index:90;opacity:0;visibility:hidden;transition:.2s}
+.app-side{position:fixed;top:64px;bottom:0;left:0;width:290px;max-width:85vw;background:#fff;z-index:95;display:flex;flex-direction:column;transform:translateX(-100%);visibility:hidden;transition:.2s;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.app-open .app-side{transform:none;visibility:visible}.app-open .app-shade{opacity:1;visibility:visible}
+.app-side nav{flex:1;overflow:auto;padding:8px 0}
+.app-side a,.app-side summary{display:flex;align-items:center;gap:12px;margin:2px 8px;padding:8px 12px;min-height:36px;border-radius:2px;font-weight:600;color:#323130;text-decoration:none;cursor:pointer;list-style:none;border-left:2px solid transparent}
+.app-side summary::-webkit-details-marker{display:none}
+.app-side summary .mi:last-child{margin-left:auto;transition:.2s}.app-side details[open]>summary .mi:last-child{transform:rotate(180deg)}
+.app-side details a{padding-left:28px}.app-side .mi{font-size:18px;width:18px}
+.app-side a:hover,.app-side summary:hover,.app-side a.on,.app-side details.on>summary{background:rgba(9,39,80,.1);color:#092750}
+.app-side a.on,.app-side details.on>summary{border-left-color:#092750}
+.app-side a.off{color:#979593;font-weight:400}
+.app-new{margin-left:auto;font-size:10px;font-weight:700;background:#136a72;color:#fff;border-radius:99px;padding:1px 7px}
+.app-foot{border-top:1px solid #e1dfdd;padding:16px 24px;font-size:12px;color:#605e5c}
+
+.app-main{max-width:1536px;margin:0 auto;padding:26px 24px 24px}
+.app-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:24px}
+.app-head h1{font-size:24px;font-weight:700;margin:0}.app-head p{margin:4px 0 0;color:#605e5c}
+.app-toast{position:fixed;left:24px;bottom:24px;z-index:200;background:#323130;color:#fff;padding:10px 16px;border-radius:4px;display:none}
+@media(max-width:700px){.app-bar{padding:0 10px;gap:4px}.app-user div,.app-bar .app-pill,.app-brand small{display:none!important}.app-main{padding:16px 12px}}

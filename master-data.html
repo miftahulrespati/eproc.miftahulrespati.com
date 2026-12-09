@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Master Data – Kalender, Cut-off & Threshold</title>
+<meta name="claude:search" content="Mockup aplikasi e-procurement untuk admin: master kalender hari libur dengan template per Legal Entity, parameter jam cut-off pengajuan PR, dan threshold kenaikan harga. Ada simulator hari kerja dan impor Excel. Tampilan dashboard admin bersih dengan tab.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--tx:#1b2430;--mu:#667085;--bd:#dfe3ea;--pr:#1d5fd1;--pr2:#e8f0fd;--ok:#157f4f;--okb:#e3f6ec;--wr:#b45309;--wrb:#fff4e0;--rd:#c0392b;--rdb:#fdecea;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:18px 24px 0}h1{font-size:20px;margin:0}.sub{color:var(--mu);font-size:13px;margin-top:2px}
+.tabs{display:flex;gap:4px;padding:14px 24px 0;border-bottom:1px solid var(--bd);overflow-x:auto}
+.tab{padding:10px 16px;border:0;background:none;color:var(--mu);font:inherit;font-weight:600;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.tab.on{color:var(--pr);border-color:var(--pr)}
+main{padding:20px 24px;max-width:1200px}
+.grid{display:grid;grid-template-columns:280px 1fr;gap:16px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px;margin-bottom:16px}
+.card h2{font-size:15px;margin:0 0 4px}.card p.d{color:var(--mu);margin:0 0 12px;font-size:13px}
+label{display:block;font-size:12px;color:var(--mu);margin:10px 0 4px;font-weight:600}
+input,select{width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:7px;background:var(--bg);color:var(--tx);font:inherit}
+input[type=checkbox]{width:auto}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}.row>*{flex:1;min-width:120px}
+.btn{padding:8px 14px;border:1px solid var(--bd);border-radius:7px;background:var(--card);color:var(--tx);font:inherit;font-weight:600;cursor:pointer;flex:none}
+.btn.p{background:var(--pr);border-color:var(--pr);color:#fff}.btn.s{padding:4px 9px;font-size:12px}.btn.d{color:var(--rd)}
+.tpl{padding:10px 12px;border:1px solid var(--bd);border-radius:8px;margin-bottom:8px;cursor:pointer}
+.tpl.on{border-color:var(--pr);background:var(--pr2)}.tpl b{display:block}.tpl small{color:var(--mu)}
+.chip{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11px;font-weight:600;margin:2px 3px 0 0}
+.c-n{background:var(--rdb);color:var(--rd)}.c-c{background:var(--wrb);color:var(--wr)}.c-le{background:var(--pr2);color:var(--pr)}.c-ok{background:var(--okb);color:var(--ok)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--bd);font-size:13px}th{color:var(--mu);font-size:12px}
+.scroll{overflow-x:auto}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;font-size:12px;text-align:center}
+.cal div{padding:5px 0;border-radius:5px}.cal .h{color:var(--mu);font-weight:600}
+.cal .we{background:var(--rdb);color:var(--rd)}.cal .nat{background:var(--rd);color:#fff}.cal .cb{background:var(--wr);color:#fff}
+.drop{border:2px dashed var(--bd);border-radius:8px;padding:14px;text-align:center;color:var(--mu);cursor:pointer;font-size:13px}
+.res{margin-top:12px;padding:12px;border-radius:8px;background:var(--pr2)}.res b{font-size:16px}
+.toast{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ok);color:#fff;padding:10px 16px;border-radius:8px;display:none;font-weight:600}
+.big{font-size:28px;font-weight:700}
+.flex{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.lk{position:relative}.lkbox{min-height:38px;padding:4px 8px;border:1px solid var(--bd);border-radius:7px;background:var(--bg);cursor:pointer;display:flex;flex-wrap:wrap;gap:2px;align-items:center}.ph{color:var(--mu)}.lkdd{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:8px;z-index:20;box-shadow:0 6px 20px rgba(0,0,0,.15)}#lkList{max-height:200px;overflow:auto;margin-top:6px}.opt{display:flex;justify-content:space-between;padding:6px 8px;border-radius:6px;cursor:pointer}.opt:hover{background:var(--pr2)}.opt.on{color:var(--pr);font-weight:600}.opt small{color:var(--mu);font-weight:400}
+.hide{display:none}
+</style>
+<link rel="stylesheet" href="shell.css">
+<style>
+:root{--bg:#fff;--card:#fff;--tx:#323130;--mu:#605e5c;--bd:#e1dfdd;--pr:#09264e;--pr2:#e1e9f4;--ok:#107c10;--okb:#e6f2e6;--wr:#b45f00;--wrb:#fff1de;--rd:#d13438;--rdb:#fdf2f2;padding:0}
+body{background:#fafafa;font:14px/1.43 "Segoe UI","Open Sans",system-ui,sans-serif}
+.app-head h1{font-size:24px}
+.tabs{padding:0;margin-bottom:16px}.tab{font-size:14px;border-bottom-width:2px}
+.card{border-radius:4px;box-shadow:0 .3px .9px rgba(0,0,0,.11),0 1.6px 3.6px rgba(0,0,0,.13)}
+input,select{border-color:#d2d0ce;border-radius:2px;min-height:36px}input[type=checkbox]{min-height:0;accent-color:#09264e}
+input:focus,select:focus{outline:2px solid #09264e;outline-offset:-1px}
+.btn{border-radius:2px;min-height:32px}.btn.p{background:#09264e;border-color:#09264e}.btn.p:hover{background:#061832}
+.tpl,.lkbox,.lkdd,.res,.drop{border-radius:2px}
+th{font-weight:600;color:#323130}.toast{background:#107c10;border-radius:4px;z-index:200}</style>
+</head>
+<body data-page="master-data.html">
+
+<main class="app-main"><div class="app-head"><div><h1>Master Data Procurement</h1><p>Kalender hari libur, jam cut-off PR, dan threshold kenaikan harga.</p></div></div>
+<div class="tabs" id="tabs">
+<button class="tab on" data-t="cal">1. Kalender Hari Libur</button>
+<button class="tab" data-t="cut">2. Jam Cut-off PR</button>
+<button class="tab" data-t="thr">3. Threshold Kenaikan Harga</button>
+</div>
+
+
+<section id="cal">
+<div class="grid">
+<div>
+<div class="card"><div class="flex"><h2>Template Kalender</h2><button class="btn s p" id="addTpl">+ Template</button></div>
+<p class="d">Satu template bisa ditempel ke banyak Legal Entity.</p><div id="tplList"></div></div>
+</div>
+<div>
+<div class="card" id="tplDetail"></div>
+<div class="grid" style="grid-template-columns:1fr 1fr">
+<div class="card"><h2>Tambah Tanggal Libur (Manual)</h2><p class="d">Pilih jenis: libur nasional atau cuti bersama.</p>
+<div class="row"><div><label>Tanggal</label><input type="date" id="hDate" value="2026-03-20"></div>
+<div><label>Jenis</label><select id="hType"><option value="N">Libur Nasional</option><option value="C">Cuti Bersama</option></select></div></div>
+<label>Keterangan</label><input id="hName" placeholder="mis. Idul Fitri 1447 H">
+<div style="margin-top:12px"><button class="btn p" id="hAdd">Tambah</button></div></div>
+<div class="card"><h2>Import dari Excel</h2><p class="d">Kolom: Tanggal, Jenis (N/C), Keterangan.</p>
+<label class="drop" style="display:block;margin:0"><input type="file" id="xl" accept=".xlsx,.xls,.csv" class="hide">Klik untuk pilih file .xlsx<br><small id="xlName">atau seret file ke sini</small></label>
+<div class="row" style="margin-top:12px"><button class="btn" id="xlTpl">Unduh Template Excel</button><button class="btn p" id="xlGo">Import (simulasi)</button></div></div>
+</div>
+<div class="grid" style="grid-template-columns:1fr 1fr">
+<div class="card"><div class="flex"><h2>Daftar Libur</h2><select id="yr" style="width:auto"><option>2026</option><option>2027</option></select></div>
+<div class="scroll"><table><thead><tr><th>Tanggal</th><th>Jenis</th><th>Keterangan</th><th></th></tr></thead><tbody id="hBody"></tbody></table></div></div>
+<div class="card"><h2>Pratinjau Bulan</h2><div class="row"><div><select id="mon"></select></div></div>
+<div class="cal" id="calView" style="margin-top:10px"></div>
+<p class="d" style="margin-top:10px"><span class="chip c-n">Libur Nasional</span><span class="chip c-c">Cuti Bersama</span><span class="chip c-n" style="background:var(--rdb)">Sabtu/Minggu bukan hari kerja</span></p>
+<div class="res" id="wd"></div></div>
+</div>
+</div>
+</div>
+<p class="d" style="color:var(--mu)">Dipakai untuk menghitung: jumlah hari approval PR · hari RFQ · hari Nego · hari Award Batch.</p>
+</section>
+
+<section id="cut" class="hide">
+<div class="grid" style="grid-template-columns:1fr 1fr">
+<div>
+<div class="card"><h2>Jam Cut-off Default</h2><p class="d">PR diajukan setelah jam ini dihitung mulai hari kerja berikutnya.</p>
+<div class="row"><div><label>Jam cut-off</label><input type="time" id="cutDef" value="13:00"></div>
+<div><label>Jam mulai kerja</label><input type="time" id="startDef" value="08:00"></div><div><label>Jam selesai kerja</label><input type="time" id="endDef" value="17:00"></div></div>
+<label style="display:flex;gap:8px;align-items:center;color:var(--tx);font-weight:600;margin-top:14px"><input type="checkbox" id="brkOn" checked> Pakai jam istirahat</label>
+<div class="row"><div><label>Mulai istirahat</label><input type="time" id="brkS" value="12:00"></div><div><label>Selesai istirahat</label><input type="time" id="brkE" value="13:00"></div></div>
+<div style="margin-top:12px"><button class="btn p" data-save>Simpan</button></div></div>
+<div class="card"><h2>Override per Legal Entity</h2><p class="d">Hanya LE yang berbeda dari default yang perlu didaftarkan. LE baru di master otomatis muncul di pilihan.</p>
+<div class="row"><div style="flex:2;min-width:200px"><label>Legal Entity (bisa lebih dari 1)</label><div class="lk"><div class="lkbox" id="coBox"></div><div class="lkdd hide" id="coDd"><input id="coQ" placeholder="Cari kode LE..."><div id="coList"></div></div></div></div><div><label>Jam cut-off</label><input type="time" id="coT" value="15:00"></div><button class="btn p" id="coAdd">Tambah</button></div>
+<div class="scroll"><table><thead><tr><th>Legal Entity</th><th>Jam cut-off</th><th></th></tr></thead><tbody id="cutBody"></tbody></table></div>
+<div style="margin-top:12px"><button class="btn p" data-save>Simpan</button></div></div>
+</div>
+<div class="card"><h2>Simulator Waktu Efisiensi</h2><p class="d">Uji kapan penghitungan lead time dimulai.</p>
+<label>Legal Entity</label><select id="sLE"></select>
+<div class="row"><div><label>Tanggal pengajuan PR</label><input type="date" id="sD" value="2026-12-07"></div><div><label>Jam pengajuan</label><input type="time" id="sT" value="16:00"></div></div>
+<div class="row"><div><label>Tanggal approval terakhir</label><input type="date" id="aD" value="2026-12-10"></div><div><label>Jam approval terakhir</label><input type="time" id="aT" value="11:00"></div></div>
+<div class="res" id="sRes"></div>
+<p class="d" style="margin-top:10px">Aturan hitung: proses dimulai sesuai cut-off, lalu hanya jam kerja (jam mulai sampai jam selesai kerja) pada hari kerja yang dijumlahkan, dikurangi jam istirahat bila diaktifkan. Sabtu/Minggu dan hari libur dilewati sesuai template kalender LE.</p></div>
+</div>
+</section>
+
+<section id="thr" class="hide">
+<div class="grid" style="grid-template-columns:1fr 1fr">
+<div>
+<div class="card"><h2>Threshold Default</h2><p class="d">Batas kenaikan harga dibanding harga referensi sebelum perlu perhatian khusus.</p>
+<label>Kenaikan harga maksimum (%)</label>
+<div class="row"><div><input type="number" id="thrDef" value="5" min="0" step="0.5"></div>
+<div><select id="thrQuick"><option value="">Pilihan cepat</option><option>3</option><option>5</option><option>10</option></select></div></div>
+<label>Tindakan jika terlampaui</label><select id="thrAct"><option>Tampilkan peringatan</option><option>Wajib justifikasi</option><option>Butuh approval tambahan</option></select>
+<div style="margin-top:12px"><button class="btn p" data-save>Simpan</button></div></div>
+
+</div>
+<div class="card"><h2>Simulasi Kenaikan Harga</h2>
+
+<div class="row"><div><label>Harga sebelumnya (Rp)</label><input type="number" id="tOld" value="1000000"></div><div><label>Harga baru (Rp)</label><input type="number" id="tNew" value="1040000"></div></div>
+<div class="res" id="tRes"></div></div>
+</div>
+</section>
+</main>
+<div class="toast" id="toast">Tersimpan</div>
+
+<script src="shell.js"></script>
+<script>
+const LE='CMI0,CPE0,CPB0,dat,ADM,CMJM,MHB,CPE,CYZ,CMGM,GME,CMIP,PBD,CPB,CNB,CDS,CMI,BMBP,BMBE,BMBT,BMBD,BMR,AEA,KRYT,KUDM,ABM'.split(',').map(c=>({id:c,n:c}));
+const H=[['2026-01-01','N','Tahun Baru Masehi'],['2026-02-17','N','Tahun Baru Imlek'],['2026-03-19','N','Hari Raya Nyepi'],['2026-03-20','N','Idul Fitri 1447 H'],['2026-03-21','N','Idul Fitri 1447 H'],['2026-03-23','C','Cuti Bersama Idul Fitri'],['2026-03-24','C','Cuti Bersama Idul Fitri'],['2026-08-17','N','Hari Kemerdekaan RI'],['2026-12-24','C','Cuti Bersama Natal'],['2026-12-25','N','Hari Raya Natal']].map(a=>({d:a[0],t:a[1],k:a[2]}));
+const T=[{id:1,name:'Standar Senin–Jumat',sat:false,sun:false,le:['CMI0','CPE0'],h:H.map(x=>({...x}))},{id:2,name:'Operasional Sabtu Kerja',sat:true,sun:false,le:['CPB0'],h:H.filter(x=>x.t=='N').map(x=>({...x}))}];
+let cur=1,lkSel=[],coSel=[],CO=[{le:'CPB0',t:'15:00'}];const $=s=>document.querySelector(s),cT=()=>T.find(t=>t.id==cur);
+const MN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const fmt=d=>d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function toast(m){const t=$('#toast');t.textContent=m||'Tersimpan';t.style.display='block';setTimeout(()=>t.style.display='none',1800)}
+document.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>toast('Pengaturan tersimpan'));
+$('#tabs').onclick=e=>{const t=e.target.dataset.t;if(!t)return;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t==t));['cal','cut','thr'].forEach(s=>$('#'+s).classList.toggle('hide',s!=t))};
+function isWork(d,tp){const w=d.getDay();if(w==6&&!tp.sat)return false;if(w==0&&!tp.sun)return false;return !tp.h.some(h=>h.d==iso(d))}
+function tplOf(le){return T.find(t=>t.le.includes(le))||T[0]}
+function lkInit(t){
+const box=$('#lkBox'),dd=$('#lkDd'),q=$('#lkQ'),ls=$('#lkList');
+const owner=id=>{const o=T.find(x=>x!==t&&x.le.includes(id));return o?o.name:''};
+function draw(){
+box.innerHTML=lkSel.map(id=>`<span class="chip c-le">${id} <b data-x="${id}" style="cursor:pointer">×</b></span>`).join('')||'<span class="ph">Pilih Legal Entity (bisa lebih dari 1)…</span>';
+box.querySelectorAll('[data-x]').forEach(b=>b.onclick=e=>{e.stopPropagation();lkSel=lkSel.filter(x=>x!=b.dataset.x);draw();list()});
+}
+function list(){
+const k=q.value.toLowerCase();
+ls.innerHTML=LE.filter(l=>l.id.toLowerCase().includes(k)).map(l=>{const on=lkSel.includes(l.id),o=owner(l.id);return `<div class="opt${on?' on':''}" data-id="${l.id}"><span>${on?'✓ ':''}${l.id}</span><small>${o&&!on?'dipakai: '+o:''}</small></div>`}).join('')||'<div class="opt">Tidak ditemukan</div>';
+ls.querySelectorAll('[data-id]').forEach(o=>o.onclick=e=>{e.stopPropagation();const id=o.dataset.id;lkSel=lkSel.includes(id)?lkSel.filter(x=>x!=id):[...lkSel,id];draw();list()});
+}
+box.onclick=()=>{dd.classList.toggle('hide');if(!dd.classList.contains('hide')){q.focus();list()}};
+q.oninput=list;draw();
+}
+function renderTpl(){
+$('#tplList').innerHTML=T.map(t=>`<div class="tpl ${t.id==cur?'on':''}" data-id="${t.id}"><b>${t.name}</b><small>Sabtu ${t.sat?'kerja':'libur'} · Minggu ${t.sun?'kerja':'libur'}</small><div>${t.le.map(l=>`<span class="chip c-le">${l}</span>`).join('')||'<span class="chip c-c">Belum ditempel</span>'}</div></div>`).join('');
+document.querySelectorAll('.tpl').forEach(e=>e.onclick=()=>{cur=+e.dataset.id;renderAll()});
+const t=cT();
+lkSel=[...t.le];
+$('#tplDetail').innerHTML=`<h2>Detail Template</h2><div class="row"><div><label>Nama template</label><input id="tName" value="${t.name}"></div></div>
+<div class="row" style="margin-top:6px"><label style="flex:none"><input type="checkbox" id="tSat" ${t.sat?'checked':''}> Sabtu hari kerja</label><label style="flex:none"><input type="checkbox" id="tSun" ${t.sun?'checked':''}> Minggu hari kerja</label></div>
+<label>Tempel ke Legal Entity</label><div class="lk" id="lk"><div class="lkbox" id="lkBox"></div><div class="lkdd hide" id="lkDd"><input id="lkQ" placeholder="Cari kode LE..."><div id="lkList"></div></div></div>
+<div class="sub" style="margin-top:6px">Satu LE hanya boleh memakai satu template.</div>
+<div style="margin-top:12px"><button class="btn p" id="tSave">Simpan Template</button></div>`;
+lkInit(t);$('#tSave').onclick=()=>{t.name=$('#tName').value;t.sat=$('#tSat').checked;t.sun=$('#tSun').checked;const sel=[...lkSel];T.forEach(o=>o.le=o.le.filter(l=>!sel.includes(l)||o==t));t.le=sel;renderAll();toast('Template tersimpan')}}
+function renderHol(){const y=$('#yr').value,t=cT();
+$('#hBody').innerHTML=t.h.filter(h=>h.d.startsWith(y)).sort((a,b)=>a.d.localeCompare(b.d)).map(h=>`<tr><td>${new Date(h.d+'T00:00').toLocaleDateString('id-ID',{day:'2-digit',month:'short'})}</td><td><span class="chip ${h.t=='N'?'c-n':'c-c'}">${h.t=='N'?'Nasional':'Cuti Bersama'}</span></td><td>${h.k}</td><td><button class="btn s d" data-del="${h.d}">Hapus</button></td></tr>`).join('')||'<tr><td colspan="4">Belum ada data</td></tr>';
+document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{t.h=t.h.filter(h=>h.d!=b.dataset.del);renderAll()})}
+function renderCal(){const t=cT(),m=+$('#mon').value,y=+$('#yr').value,f=new Date(y,m,1),n=new Date(y,m+1,0).getDate();
+let s=['Min','Sen','Sel','Rab','Kam','Jum','Sab'].map(x=>`<div class="h">${x}</div>`).join('')+'<div></div>'.repeat(f.getDay()),wd=0;
+for(let i=1;i<=n;i++){const d=new Date(y,m,i),h=t.h.find(x=>x.d==iso(d));let c='';if(h)c=h.t=='N'?'nat':'cb';else if(!isWork(d,t))c='we';if(isWork(d,t))wd++;s+=`<div class="${c}" title="${h?h.k:''}">${i}</div>`}
+$('#calView').innerHTML=s;$('#wd').innerHTML=`<b>${wd}</b> hari kerja di ${MN[m]} ${y}<br><small>untuk template “${t.name}”</small>`}
+function coLk(){
+const box=$('#coBox'),dd=$('#coDd'),q=$('#coQ'),ls=$('#coList');
+function draw(){box.innerHTML=coSel.map(id=>`<span class="chip c-le">${id} <b data-x="${id}" style="cursor:pointer">×</b></span>`).join('')||'<span class="ph">Pilih Legal Entity (bisa lebih dari 1)…</span>';box.querySelectorAll('[data-x]').forEach(b=>b.onclick=e=>{e.stopPropagation();coSel=coSel.filter(x=>x!=b.dataset.x);draw();list()})}
+function list(){const k=q.value.toLowerCase();ls.innerHTML=LE.filter(l=>l.id.toLowerCase().includes(k)).map(l=>{const on=coSel.includes(l.id),o=CO.find(x=>x.le==l.id);return `<div class="opt${on?' on':''}" data-id="${l.id}"><span>${on?'✓ ':''}${l.id}</span><small>${o?'override '+o.t:''}</small></div>`}).join('')||'<div class="opt">Tidak ditemukan</div>';ls.querySelectorAll('[data-id]').forEach(o=>o.onclick=e=>{e.stopPropagation();const id=o.dataset.id;coSel=coSel.includes(id)?coSel.filter(x=>x!=id):[...coSel,id];draw();list()})}
+box.onclick=()=>{dd.classList.toggle('hide');if(!dd.classList.contains('hide')){q.focus();list()}};
+q.oninput=list;draw();
+$('#coAdd').onclick=()=>{if(!coSel.length||!$('#coT').value)return toast('Pilih LE dan jam cut-off');coSel.forEach(id=>{const o=CO.find(x=>x.le==id);if(o)o.t=$('#coT').value;else CO.push({le:id,t:$('#coT').value})});coSel=[];draw();renderCut();sim();toast('Override ditambahkan')};
+}
+function renderCut(){
+$('#cutBody').innerHTML=CO.map(o=>`<tr><td>${o.le}</td><td><input type="time" class="ct" data-l="${o.le}" value="${o.t}"></td><td><button class="btn s d" data-r="${o.le}">Hapus</button></td></tr>`).join('')||'<tr><td colspan="3">Belum ada override, semua LE memakai jam default.</td></tr>';
+document.querySelectorAll('.ct').forEach(i=>i.oninput=()=>{CO.find(o=>o.le==i.dataset.l).t=i.value;sim()});document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{CO=CO.filter(o=>o.le!=b.dataset.r);renderCut();sim()})
+}
+function cutOf(le){const o=CO.find(x=>x.le==le);return o?o.t:$('#cutDef').value}
+function sim(){const le=$('#sLE').value,tp=tplOf(le),cut=cutOf(le),st=$('#startDef').value,d=new Date($('#sD').value+'T00:00'),t=$('#sT').value;
+let d2=new Date(d),note='';const work=isWork(d,tp);
+if(work&&t<cut&&t>=st){note='Dalam jam kerja, dihitung langsung.';var start=t}
+else if(work&&t<st){start=st;note='Sebelum jam mulai kerja, dihitung mulai jam kerja.'}
+else{do d2.setDate(d2.getDate()+1);while(!isWork(d2,tp));start=st;note=work?`Lewat cut-off ${cut}, mulai hari kerja berikutnya.`:'Diajukan di hari non-kerja, mulai hari kerja berikutnya.'}
+const en=$('#endDef').value,ad=$('#aD').value,at=$('#aT').value,mins=x=>+x.slice(0,2)*60+ +x.slice(3,5),ws=mins(st),we=mins(en),bs=mins($('#brkS').value),be=mins($('#brkE').value),bk=$('#brkOn').checked&&bs<be,dh=(we-ws)/60-(bk?(be-bs)/60:0);
+$('#brkS').disabled=$('#brkE').disabled=!$('#brkOn').checked;const S=new Date(d2);S.setMinutes(mins(start));const E=new Date(ad+'T00:00');E.setMinutes(mins(at||'00:00'));
+let html=`Perhitungan mulai:<br><b>${fmt(d2)}, ${start}</b><br><small>Template: ${tp.name}${T.some(t=>t.le.includes(le))?'':' (LE belum ditempel, memakai template pertama)'} · Cut-off ${cut} · ${note}</small>`;
+const hr='<hr style="border:0;border-top:1px solid var(--bd);margin:10px 0">';
+if(!ad||!at||we<=ws||E<=S){html+=hr+`<b style="color:var(--rd)">${we<=ws?'Jam selesai kerja harus setelah jam mulai.':'Waktu approval terakhir harus setelah waktu mulai.'}</b>`}
+else{let tot=0,wd=0,skip=0;const sk=[];
+for(let c=new Date(d2);c<=E;c.setDate(c.getDate()+1)){if(!isWork(c,tp)){skip++;const hh=tp.h.find(x=>x.d==iso(c));sk.push(c.toLocaleDateString('id-ID',{day:'numeric',month:'short'})+' ('+(hh?hh.k:c.getDay()==6?'Sabtu':'Minggu')+')');continue}const b0=c.getTime(),a=Math.max(S.getTime(),b0+ws*6e4),b=Math.min(E.getTime(),b0+we*6e4);if(b>a){let m=b-a;if(bk)m-=Math.max(0,Math.min(b,b0+be*6e4)-Math.max(a,b0+bs*6e4));tot+=m/36e5;wd++}}
+const H=Math.floor(tot),M=Math.round((tot-H)*60);
+html+=hr+`Approval terakhir:<br><b>${fmt(E)}, ${at}</b><div style="margin-top:10px">Total jam proses<br><span class="big">${H} jam ${M} menit</span> <span class="chip c-ok">${tot.toFixed(2)} jam</span></div><small>≈ ${(tot/dh).toFixed(2)} hari kerja (${dh} jam/hari) · ${wd} hari kerja terhitung · ${skip} hari libur/non-kerja dilewati · jam kerja ${st}–${en}${bk?' (istirahat '+$('#brkS').value+'–'+$('#brkE').value+')':' (tanpa istirahat)'}<br>Dilewati: ${sk.join(', ')||'tidak ada'}</small>`}
+$('#sRes').innerHTML=html}
+function tsim(){const th=+$('#thrDef').value,o=+$('#tOld').value,n=+$('#tNew').value,p=o?(n-o)/o*100:0,over=p>th;
+$('#tRes').innerHTML=`Kenaikan: <span class="big">${p.toFixed(2)}%</span> <span class="chip ${over?'c-n':'c-ok'}">${over?'Melebihi':'Dalam'} threshold ${th}%</span><br><small>${over?'Tindakan: '+$('#thrAct').value:'Tidak ada tindakan tambahan.'}</small>`}
+function renderAll(){renderTpl();renderHol();renderCal();sim()}
+$('#mon').innerHTML=MN.map((m,i)=>`<option value="${i}" ${i==2?'selected':''}>${m}</option>`).join('');
+['#sLE'].forEach(s=>$(s).innerHTML=LE.map(l=>`<option value="${l.id}">${l.n}</option>`).join(''));
+$('#yr').onchange=renderAll;$('#mon').onchange=renderCal;
+$('#hAdd').onclick=()=>{const d=$('#hDate').value;if(!d||!$('#hName').value)return toast('Lengkapi tanggal & keterangan');const t=cT();t.h=t.h.filter(h=>h.d!=d);t.h.push({d,t:$('#hType').value,k:$('#hName').value});$('#hName').value='';renderAll();toast('Tanggal ditambahkan')};
+$('#addTpl').onclick=()=>{const id=Math.max(...T.map(t=>t.id))+1;T.push({id,name:'Template Baru '+id,sat:false,sun:false,le:[],h:[]});cur=id;renderAll()};
+$('#xl').onchange=e=>$('#xlName').textContent=e.target.files[0]?e.target.files[0].name:'';
+$('#xlGo').onclick=()=>{const t=cT();[['2026-05-01','N','Hari Buruh'],['2026-06-01','N','Hari Lahir Pancasila']].forEach(x=>{if(!t.h.some(h=>h.d==x[0]))t.h.push({d:x[0],t:x[1],k:x[2]})});renderAll();toast('2 tanggal diimpor (simulasi)')};
+$('#xlTpl').onclick=()=>toast('Template Excel diunduh (simulasi)');
+['cutDef','startDef','endDef','brkOn','brkS','brkE','sLE','sD','sT','aD','aT'].forEach(i=>$('#'+i).oninput=()=>{renderCutKeep();sim()});
+function renderCutKeep(){document.querySelectorAll('.ct').forEach(i=>{if(i.disabled)i.value=$('#cutDef').value})}
+$('#thrQuick').onchange=e=>{if(e.target.value){$('#thrDef').value=e.target.value;$('#thrDef').dispatchEvent(new Event('input'))}};
+$('#thrDef').oninput=tsim;
+['tOld','tNew','thrAct'].forEach(i=>$('#'+i).oninput=tsim);
+renderAll();renderCut();sim();tsim();
+document.addEventListener('click',e=>{if(!e.target.closest('.lk'))document.querySelectorAll('.lkdd').forEach(d=>d.classList.add('hide'))});coLk();
+</script>
+</body>
+</html>
